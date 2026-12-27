@@ -3,7 +3,7 @@
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from schemas import Decision, Scenario
+from schemas import Decision, Scenario, History, HistoryReview
 from scoring import load_model, review, payment_probability
 
 app = FastAPI(title="InsureSense", version="1.0.0", docs_url=None, redoc_url=None)
@@ -38,4 +38,31 @@ def predict(scenario: Scenario):
         **result,
         payment_probability=p,
         likely_healthcare=None if p is None else p >= MODEL["payment"]["threshold"]
+    )
+
+
+@app.post("/review/history", response_model=HistoryReview)
+def history(profile: History):
+    """Apply the prior 90-day window and count only likely healthcare debits."""
+    result = review(MODEL, profile.model_dump(exclude={"debits"}))
+    if not profile.consent:
+        return HistoryReview(
+            **result,
+            reviewed_debits=None,
+            likely_payments=None,
+            estimated_vnd=None,
+            matches_scenario=None
+        )
+    in_window = [d for d in profile.debits if 1 <= (profile.as_of - d.date_posted).days <= 90]
+    matches = [
+        d
+        for d in in_window
+        if payment_probability(MODEL, d.description) >= MODEL["payment"]["threshold"]
+    ]
+    return HistoryReview(
+        **result,
+        reviewed_debits=len(in_window),
+        likely_payments=len(matches),
+        estimated_vnd=sum(d.vnd for d in matches),
+        matches_scenario=result["action"] == "compare" and bool(matches)
     )

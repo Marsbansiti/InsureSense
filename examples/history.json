@@ -1,0 +1,29 @@
+{
+  "consent": true,
+  "coverage": "none",
+  "sessions": 28,
+  "views": 8,
+  "saved": 1,
+  "days": 1,
+  "as_of": "2026-04-01",
+  "debits": [
+    {
+      "reference": "txn-01",
+      "date_posted": "2026-03-27",
+      "description": "QR BV đa khoa Mây Vàng",
+      "vnd": 403000
+    },
+    {
+      "reference": "txn-02",
+      "date_posted": "2026-03-30",
+      "description": "POS Nhà sách Đồi Trăng",
+      "vnd": 115000
+    },
+    {
+      "reference": "txn-03",
+      "date_posted": "2025-12-31",
+      "description": "QR Bệnh viện Mây Vàng",
+      "vnd": 890000
+    }
+  ]
+}

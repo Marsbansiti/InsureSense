@@ -2,6 +2,8 @@
 
 # InsureSense
 
+**English** &nbsp; / &nbsp; [Tiếng Việt](README.vi.md)
+
 **A health coverage review API for synthetic Vietnamese banking data**
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
@@ -13,12 +15,23 @@
 
 </div>
 
-A customer pays **403,000 VND** at a hospital. Does that mean they have no insurance? They could be paying for a relative or waiting for reimbursement. InsureSense asks for coverage separately and uses two independent models to interpret the payment and estimate interest in comparing plans.
+## Project description
 
-![Animated architecture showing a consent check, separate payment and interest models, and the JSON response for a three-debit history](docs/architecture.gif)
+InsureSense is a **Python backend for exploring health insurance comparisons** with fictional Vietnamese banking data. It identifies likely healthcare debits, checks the coverage a customer reports and estimates whether they might request a plan comparison. It does not sell insurance or choose a policy.
 
-> [!NOTE]
-> This backend works with fictional records. It never sends marketing messages, sets insurance prices or decides who can obtain coverage. [Read the worked example](docs/PROJECT.md).
+### Research behind the project
+
+In their [2020 article on digital bancassurance in Vietnam](https://thitruongtaichinhtiente.vn/xu-huong-so-hoa-hoat-dong-bancassurance-khuyen-nghi-cho-viet-nam-28483.html), **Phạm Xuân Hòe and Lê Phú Lộc** proposed using big data and machine learning to help banks suggest suitable health and life insurance products. They described how hospital bills, family circumstances, tuition payments and savings could inform those suggestions.
+
+InsureSense explores one part of that proposal. It classifies payment descriptions and uses four app activity signals to estimate interest in **health insurance comparisons**. Family information, tuition and savings do not enter the interest model. Life insurance and product selection are outside this prototype.
+
+## One payment, three outcomes
+
+A customer pays **403,000 VND** at a hospital. They might be paying for a relative or waiting for reimbursement. A debit alone cannot tell the bank whether they have insurance.
+
+![The same payment leads to compare when the customer reports no coverage, confirm when coverage is unknown and blocked when consent is withdrawn.](docs/review-en.gif)
+
+[Animated architecture](docs/architecture.gif) · [Trace this example through both models](docs/PROJECT.md)
 
 ## What the API answers
 
@@ -29,6 +42,8 @@ A customer pays **403,000 VND** at a hospital. Does that mean they have no insur
 | Might they request a comparison within 30 days? | A second model uses app sessions, comparison views, a saved comparison and days since the last visit. Medical spending never enters this score. |
 
 The included simulation contains **15,000 customers** and **149,904 debits**. In the 2,000-person demo cohort, **111** profiles meet all three scenario conditions.
+
+![Of 2,000 demo profiles, 1,547 consented, 231 reported no coverage and 111 had a likely healthcare debit.](docs/cohort-en.png)
 
 ## Run the API
 
@@ -113,6 +128,8 @@ Cutoffs were selected on validation data and evaluated on a later synthetic coho
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Healthcare payment | 19,222 | 0.987 | 96.0% | 85.3% | 0.904 |
 | Comparison request | 995 | 0.815 | 36.1% | 70.9% | 0.479 |
+
+![Payment classification precision is 96.0% and recall is 85.3%. Comparison interest precision is 36.1% and recall is 70.9%.](docs/performance-en.png)
 
 **The main limitation is false positives.** The interest model flagged 310 customers, and only 112 requested a comparison. The scores illustrate an ML workflow on simulated behaviour. They cannot establish performance at a real bank.
 

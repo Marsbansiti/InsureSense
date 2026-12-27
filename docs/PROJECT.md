@@ -1,10 +1,18 @@
 # Inside InsureSense
 
+**English** · [Tiếng Việt](PROJECT.vi.md)
+
 [Overview](../README.md) · [Example history](../examples/history.json) · [Model weights](../models/weights.json) · [Test metrics](../reports/metrics.json)
 
 **Why can two customers pay the same hospital bill and receive different responses?** A person might be paying for a parent, waiting for reimbursement or covering a copayment. A debit describes a transaction. The customer supplies their coverage status separately.
 
 InsureSense is a Python exercise in combining a text classifier, a behavioural model and explicit rules. It uses fictional data. It never sends an invitation, recommends a specific insurer, sets premiums or makes underwriting decisions.
+
+### From research to prototype
+
+Phạm Xuân Hòe and Lê Phú Lộc explored how banks could use machine learning and big data to suggest health and life insurance based on family circumstances, medical bills, school fees and savings. Their [article in Tạp chí Thị trường Tài chính Tiền tệ](https://thitruongtaichinhtiente.vn/xu-huong-so-hoa-hoat-dong-bancassurance-khuyen-nghi-cho-viet-nam-28483.html), published on 11 August 2020, describes a proposal. InsureSense implements a smaller experiment using synthetic payments and app activity. It does not select policies, model life insurance or use family details, tuition or savings in the interest score.
+
+![Consent gates two separate models. Payment descriptions determine likely healthcare spending and app activity determines comparison interest.](architecture.gif)
 
 ## 01  ·  Follow a request
 

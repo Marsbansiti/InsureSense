@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!api.py
+!schemas.py
+!scoring.py
+!models/
+models/*
+!models/weights.json
